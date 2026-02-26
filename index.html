@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MULAH - Table Output & Processing</title>
+    <meta charset="UTF-8">
+
+    <style>
+        /* = GLOBAL = */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #F4F4F4;
+        }
+
+        /* = HEADER = */
+        .header {
+            background-color: white;
+            text-align: center;
+            padding: 40px 20px 30px 20px;
+            border-bottom: 3px solid #F15A24;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 42px;
+            letter-spacing: 8px;
+            color: #F15A24;
+        }
+
+        .header p {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* = CONTENT = */
+        .container {
+            width: 80%;
+            margin: 50px auto;
+        }
+
+        h2 {
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        /* = TABLE STYLE = */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+
+        th {
+            background-color: #F15A24;
+            color: white;
+            padding: 12px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background-color: #fafafa;
+        }
+
+        /* = TOOLTIP STYLE = */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            font-weight: 600;
+            color: #F15A24;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 170px;
+            background-color: #444;
+            color: #fff;
+            text-align: center;
+            padding: 8px;
+            border-radius: 6px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 13px;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- = HEADER = -->
+    <div class="header">
+        <h1>MULAH</h1>
+        <p>Growing Business’s Sales By Simplifying Data & Technology</p>
+    </div>
+
+    <!-- = CONTENT = -->
+    <div class="container">
+
+        <h2>Table 1</h2>
+        <table id="table1">
+            <tr>
+                <th>Index #</th>
+                <th>Value</th>
+            </tr>
+        </table>
+
+        <h2>Table 2</h2>
+        <table>
+            <tr>
+                <th>Category</th>
+                <th>Value</th>
+            </tr>
+            <tr>
+                <td>Alpha</td>
+                <td>
+                    <div class="tooltip" id="alpha">
+                        <span class="tooltiptext" id="alphaCalc"></span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Beta</td>
+                <td>
+                    <div class="tooltip" id="beta">
+                        <span class="tooltiptext" id="betaCalc"></span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Charlie</td>
+                <td>
+                    <div class="tooltip" id="charlie">
+                        <span class="tooltiptext" id="charlieCalc"></span>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+
+<script>
+
+    // = TABLE 1 DATA =
+    const data = {
+        A1: 41, A2: 18, A3: 21, A4: 63, A5: 2,
+        A6: 53, A7: 5, A8: 57, A9: 60, A10: 93,
+        A11: 28, A12: 3, A13: 90, A14: 39, A15: 80,
+        A16: 88, A17: 49, A18: 60, A19: 26, A20: 28
+    };
+
+    // = DISPLAY TABLE 1 =
+    const table1 = document.getElementById("table1");
+
+    for (let key in data) {
+        let row = table1.insertRow();
+        let cell1 = row.insertCell(0);
+        let cell2 = row.insertCell(1);
+        cell1.innerHTML = key;
+        cell2.innerHTML = data[key];
+    }
+
+    // = CALCULATIONS =
+    const alpha = data.A5 + data.A20;
+    const beta = data.A15 / data.A7;
+    const charlie = data.A13 * data.A12;
+
+    // = DISPLAY RESULTS =
+    document.getElementById("alpha").innerHTML = alpha + 
+        '<span class="tooltiptext" id="alphaCalc"></span>';
+
+    document.getElementById("beta").innerHTML = beta + 
+        '<span class="tooltiptext" id="betaCalc"></span>';
+
+    document.getElementById("charlie").innerHTML = charlie + 
+        '<span class="tooltiptext" id="charlieCalc"></span>';
+
+    // = TOOLTIP EXPLANATION =
+    document.getElementById("alphaCalc").innerHTML = 
+        data.A5 + " + " + data.A20 + " = " + alpha;
+
+    document.getElementById("betaCalc").innerHTML = 
+        data.A15 + " ÷ " + data.A7 + " = " + beta;
+
+    document.getElementById("charlieCalc").innerHTML = 
+        data.A13 + " × " + data.A12 + " = " + charlie;
+
+</script>
+
+</body>
+</html>
